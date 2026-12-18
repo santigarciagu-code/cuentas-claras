@@ -191,7 +191,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 
 <script>
 'use strict';
-var VERSION='v14';
+var VERSION='v15';
 var APP='cuentas-claras';
 
 // ---------- utilidades ----------
@@ -625,7 +625,7 @@ function exportar(){
   var data=JSON.stringify({app:APP,version:1,exportado:new Date().toISOString(),datos:S},null,1);
   var stamp=today(), file=new File([data],'cuentas-claras-'+stamp+'.json',{type:'application/json'});
   function done(){LS.set('cc_backup',{u:maxU(S),t:new Date().toLocaleString('es-ES')});render();toast('📁 Copia guardada')}
-  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Copia Cuentas Claras'}).then(done).catch(function(){})}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).then(done).catch(function(){})}
   else{var a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();done()}
 }
 function merge(A,B){
@@ -754,7 +754,7 @@ function exportarExcel(){
   try{blob=libroExcel()}catch(e){toast('No se pudo crear el Excel: '+e.message);return}
   var file=new File([blob],'cuentas-claras-'+today()+'.xlsx',{type:blob.type});
   function done(){toast('📊 Excel listo')}
-  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Cuentas Claras en Excel'}).then(done).catch(function(){})}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).then(done).catch(function(){})}
   else{var a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();done()}
 }
 function excelCard(){return '<div class="card"><div class="share"><span class="ic">📊</span><span class="t"><b>Exportar a Excel</b><small>4 hojas: resumen mensual, gastos fijos, puntuales y categorías. Se abre en Excel, Numbers o Google Sheets.</small></span></div><button class="btn" data-a="xlsx">Crear archivo Excel</button></div>'}
@@ -776,7 +776,7 @@ function enviarPareja(){
   var yo=P(me()), file=new File([payload()],'cuentas-claras'+(yo?'-de-'+yo.nombre.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g,'-'):'')+'-'+today()+'.json',{type:'application/json'});
   function done(){LS.set('cc_sent',stampNow());render();toast('📤 Datos enviados')}
   if(navigator.canShare&&navigator.canShare({files:[file]})){
-    navigator.share({files:[file],title:'Gastos de Cuentas Claras'}).then(done).catch(function(e){if(e&&e.name!=='AbortError')copiarTexto()});
+    navigator.share({files:[file]}).then(done).catch(function(e){if(e&&e.name!=='AbortError')copiarTexto()});
   } else copiarTexto();
 }
 function copiarTexto(){
